@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .container {
+            border: thin solid whitesmoke;
+            width: 100%;
+            height: 100vh;
+            background-image: linear-gradient(45deg, #08001f, #30197d);
+            color: white;
+            position: relative;
+            border: none;
+        }
+
+        .show {
+            width: 800px;
+            height: 180px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            /* background-color: red; */
+        }
+
+        .clock {
+            width: 100%;
+            height: 100%;
+            background-color: rgba(235, 0, 255, 0.11);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(40px);
+        }
+
+        .container .show::before {
+            content: '';
+            width: 180px;
+            height: 180px;
+            background-color: #f41b75;
+            border-radius: 5px;
+            position: absolute;
+            left: -50px;
+            top: -50px;
+            z-index: -1;
+        }
+
+        .container .show::after {
+            content: '';
+            width: 180px;
+            height: 180px;
+            background-color: #419aff;
+            border-radius: 50%;
+            position: absolute;
+            right: -30px;
+            bottom: -50px;
+            z-index: -1;
+        }
+
+        .clock span {
+            font-size: 80px;
+            width: 110px;
+            display: inline-block;
+            text-align: center;
+            position: relative;
+        }
+
+        .clock #hr::after {
+            content: "HOURS";
+            font-size: 16px;
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .clock #min::after {
+            content: "MINS";
+            font-size: 16px;
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .clock #sec::after {
+            content: "SECS";
+            font-size: 16px;
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="show">
+            <div class="clock">
+                <span id="hr">
+                    00
+                </span>
+                <span>
+                    :
+                </span>
+                <span id="min">
+                    00
+                </span>
+                <span>
+                    :
+                </span>
+                <span id="sec">
+                    00
+                </span>
+               
+                <sub id="period"></sub>
+
+                
+
+            </div>
+            <div class="ball">
+
+            </div>
+        </div>
+    </div>
+    <!-- <script>
+        let hr = document.getElementById("hr")
+        let min = document.getElementById("min")
+        let sec = document.getElementById("sec")
+
+        setInterval(() => {
+            let currentTIme = new Date()
+            console.log(currentTIme.getMinutes());
+            let hours = currentTIme.getHours() 
+            hr.innerHTML = currentTIme.getHours() 
+
+            min.innerHTML = (currentTIme.getMinutes() < 10 ? "0" : '') + currentTIme.getMinutes()
+            sec.innerHTML = (currentTIme.getSeconds() < 10 ? "0" : '') + currentTIme.getSeconds()
+        }, 1000);
+
+
+
+    </script> -->
+    <script>
+        setInterval(() => {
+            let currentTime = new Date();
+            // console.log(currentTime.getMinutes());
+
+            let hours = currentTime.getHours();
+            let ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12; // the hour '0' should be '12'
+
+            hr.innerHTML = (hours < 10 ? "0" : '') + hours;
+            min.innerHTML = (currentTime.getMinutes() < 10 ? "0" : '') + currentTime.getMinutes();
+            sec.innerHTML = (currentTime.getSeconds() < 10 ? "0" : '') + currentTime.getSeconds();
+            period.innerHTML = ampm;
+        }, 1000);
+    </script>
+
+</body>
+
+</html>
